@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Telemetry Data</title>
+</head>
+<body>
+
+<h2>Telemetry Data</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Temperature</th>
+        <th>RPM</th>
+        <th>Velocity</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <!-- If no data -->
+    <tr th:if="${telemetryList == null or #lists.isEmpty(telemetryList)}">
+        <td colspan="4">No Data Available</td>
+    </tr>
+
+    <!-- Loop -->
+    <tr th:each="t : ${telemetryList}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.temperature}"></td>
+        <td th:text="${t.rpm}"></td>
+        <td th:text="${t.velocity}"></td>
+    </tr>
+
+    </tbody>
+</table>
+
+</body>
+</html>

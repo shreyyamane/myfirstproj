@@ -1,0 +1,118 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+        }
+
+        /* ✅ NAVBAR */
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 6px 10px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #34495e;
+            border-radius: 5px;
+        }
+
+        /* ✅ DASHBOARD */
+        .dashboard-container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-box h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card-box p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+
+
+<!-- ✅ SIMPLE NAVBAR -->
+<div class="navbar">
+    <h2>EAM System</h2>
+
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/assets/list">Assets</a>
+
+        <a href="/assets/maintenance">Maintenance</a>
+    </div>
+</div>
+
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Type</th><th>Status</th><th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="asset : ${assets}">
+        <td th:text="${asset.id}"></td>
+        <td th:text="${asset.name}"></td>
+        <td th:text="${asset.type}"></td>
+        <td th:text="${asset.status}"></td>
+        <td>
+        <a th:href="@{'/assets/' + ${asset.id} + '/telemetry'}">
+            <button>View</button>
+        </a></td>
+    </tr>
+    </tbody>
+
+
+</table>
+
+<a href="/assets/maintenance">
+    <button>Next</button>
+</a>
+</body>
+</html>
